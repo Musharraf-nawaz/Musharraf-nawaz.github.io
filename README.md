@@ -8,15 +8,15 @@ index.html              the site
 404.html                "page not found" page (same look)
 assets/
   tailwind.css          compiled styles (rebuild with `npm run build` after changing classes)
-  city-3d.svg           3D contribution city   } redrawn daily from GitHub by the deploy workflow
-  fish.svg              fish tank              }
-  stats.json            hero numbers           }
-  skills.svg            skills & tools card
+  city-3d.svg           3D contribution city   } redrawn daily from GitHub by the deploy workflow,
+  fish.svg              fish tank              } each in a PC, tablet (-medium) and phone (-compact)
+  stats.json            hero numbers           } version
+  skills.svg            skills & tools card (+ -medium / -compact versions)
   og-image.png          link-preview image (LinkedIn, X, WhatsApp, Slack)
   favicon.svg
 robots.txt, sitemap.xml, .nojekyll
 .github/workflows/deploy.yml   publishes to GitHub Pages + daily refresh
-scripts/                city.py, fish.py, stats.py (GitHub data -> SVG/JSON), retheme.py
+scripts/                city.py, fish.py, stats.py (GitHub data -> SVG/JSON), skills_variants.py, retheme.py
 tailwind.config.js, package.json, src/   only for rebuilding tailwind.css
 ```
 
@@ -55,6 +55,15 @@ python -m http.server 8000      # open http://localhost:8000
 
 Opening `index.html` directly also works, but the contact form, live PR status and stats.json need http(s).
 
+## Screen sizes
+
+The PC layout (1024px and wider) is the original design. Below that the page adapts on its own:
+
+| Screen | What changes |
+|---|---|
+| Tablet, 768–1023px | City, fish tank and skills use tablet cards (`*-medium.svg`, fish uses the PC strip); skill lists stack. |
+| Phone, under 768px | Portrait cards (`*-compact.svg`): the city stacks its stats and languages under it, the fish tank wraps the year into two rows, the skills icons form a 4×4 grid. Tighter page margins, full-width buttons, swipeable chip rows, ↑/↓ step arrows, the code editor scrolls sideways instead of wrapping. |
+
 ## What each feature does
 
 | Feature | Behaviour |
@@ -75,5 +84,9 @@ Opening `index.html` directly also works, but the contact form, live PR status a
 - **Profile photo:** the hero uses your GitHub avatar, so updating your GitHub profile photo updates the site.
   To use a different picture, add it as `assets/profile.jpg` and change the `src` of `#profile-avatar-img`.
 - **Skills image:** replace `assets/skills.svg` (`python scripts/retheme.py skills <in.svg> assets/skills.svg`
-  recolours a card made with the original colours).
+  recolours a card made with the original colours), then rebuild the phone/tablet versions:
+  `python scripts/skills_variants.py assets/skills.svg assets/skills-compact.svg assets/skills-medium.svg`.
+- **Redraw the city / fish tank by hand:** from `scripts/`, with a GitHub token in `GITHUB_TOKEN`:
+  `python city.py Musharraf-nawaz ../assets/city-3d.svg ../assets/city-3d-compact.svg ../assets/city-3d-medium.svg`
+  and `python fish.py Musharraf-nawaz ../assets/fish.svg ../assets/fish-compact.svg`.
 - **PR list:** the `PRS` array near the top of the script plus the matching cards in `#featured-work`.

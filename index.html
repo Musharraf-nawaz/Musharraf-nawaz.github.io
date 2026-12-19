@@ -77,6 +77,8 @@
     /* Keep anchored sections clear of the sticky header */
     main section[id], #top { scroll-margin-top: 88px; }
     .nav-link.is-active { color: #4FDBC8; }
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
   </style>
 </head>
 <body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
@@ -84,7 +86,7 @@
 
     <!-- Top Command Navigation -->
     <header class="sticky top-0 z-40 bg-dark-surface border-b border-dark-outline-variant">
-      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-full">
           <span class="w-2.5 h-2.5 rounded-full bg-dark-primary"></span>
           <span class="font-mono text-label-lg text-dark-on-surface" data-design-text-token="label-lg">~/musharraf-nawaz</span>
@@ -121,7 +123,7 @@
 
       <!-- Mobile Navigation Panel -->
       <nav id="mobile-nav" aria-label="Mobile" class="hidden xl:hidden border-t border-dark-outline-variant bg-dark-surface">
-        <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md grid grid-cols-2 md:grid-cols-4 gap-gutter-sm">
+        <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md grid grid-cols-2 md:grid-cols-4 gap-gutter-sm">
           <a href="#automations" class="nav-link mobile-nav-link px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant hover:text-dark-primary hover:border-dark-primary transition-colors duration-state-change">~/automations</a>
           <a href="#sandbox" class="nav-link mobile-nav-link px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant hover:text-dark-primary hover:border-dark-primary transition-colors duration-state-change">~/sandbox</a>
           <a href="#shipped" class="nav-link mobile-nav-link px-gutter-md py-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant hover:text-dark-primary hover:border-dark-primary transition-colors duration-state-change">~/shipped</a>
@@ -133,12 +135,12 @@
       </nav>
     </header>
 
-    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-section">
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg sm:py-gutter-xl flex flex-col gap-gutter-xl sm:gap-section">
 
       <!-- HERO: Builder Identity + Interactive Terminal -->
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
         <!-- Left Identity Column -->
-        <div class="lg:col-span-6 flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+        <div class="lg:col-span-6 flex flex-col justify-between gap-gutter-lg p-gutter-lg sm:p-gutter-xl rounded-lg bg-dark-surface-container border border-dark-outline-variant">
           <div class="flex flex-col gap-gutter-md">
             <div class="flex flex-wrap items-center justify-between gap-gutter-md">
               <div class="flex items-center gap-gutter-md">
@@ -194,13 +196,13 @@
           <div class="flex flex-col gap-gutter-md">
             <div class="flex flex-wrap items-center gap-gutter-sm">
               <!-- COMPONENT: button-with-icon -->
-              <button id="hero-execute-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <button id="hero-execute-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="max-sm:w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
                 <span data-design-text-token="label-lg">Execute Pipeline</span>
               </button>
 
               <!-- COMPONENT: button-secondary -->
-              <a href="#featured-work" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <a href="#featured-work" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="max-sm:w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
                 <span data-design-text-token="label-lg">Inspect OSS PRs</span>
               </a>
             </div>
@@ -251,7 +253,7 @@
               <div class="text-dark-on-surface-variant leading-relaxed">
                 I build full-stack apps across Java &amp; Spring Boot backends, Vue &amp; TypeScript front ends, and Python serverless APIs—plus automated Salesforce, Oracle &amp; Informatica data pipelines.
               </div>
-              <div class="mt-2 p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="mt-2 p-gutter-md rounded-md bg-dark-surface-container border border-dark-outline-variant flex flex-col items-start gap-gutter-xs sm:flex-row sm:items-center sm:justify-between sm:gap-gutter-sm">
                 <span class="text-dark-primary">● Right now:</span>
                 <a href="https://job-reach-ten.vercel.app" target="_blank" rel="noopener noreferrer" class="text-dark-on-surface hover:text-dark-primary hover:underline">building Job-Reach, a tiny job search engine -&gt;</a>
               </div>
@@ -260,14 +262,14 @@
             <form id="term-form" autocomplete="off" class="pt-gutter-md border-t border-dark-outline-variant flex items-center gap-gutter-sm text-label-sm text-dark-on-surface-variant">
               <label for="term-input" class="text-dark-primary whitespace-nowrap">~ $</label>
               <input id="term-input" type="text" spellcheck="false" autocapitalize="off" placeholder="type help and press Enter" aria-label="Terminal command" class="flex-1 min-w-0 bg-transparent border-0 p-0 font-mono text-mono-md text-dark-on-surface placeholder:text-dark-outline focus:ring-0 caret-dark-primary">
-              <span>status: <span id="term-status" class="text-dark-primary">ready</span></span>
+              <span class="hidden sm:inline whitespace-nowrap">status: <span id="term-status" class="text-dark-primary">ready</span></span>
             </form>
           </div>
         </div>
       </section>
 
       <!-- INTERACTIVE AUTOMATION WORKFLOW BUILDER -->
-      <section id="automations" class="p-gutter-xl rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-lg">
+      <section id="automations" class="p-gutter-lg sm:p-gutter-xl rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-lg">
         <div class="flex flex-wrap items-start justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
             <span class="font-mono text-label-sm text-dark-primary" data-design-text-token="label-sm">~/automations · interactive workflow builder</span>
@@ -277,10 +279,10 @@
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-gutter-sm">
-            <button type="button" data-preset="jobreach" class="preset-btn px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm transition-colors duration-state-change">Scheduled Job Alerts</button>
-            <button type="button" data-preset="salesforce" class="preset-btn px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">Salesforce ↔ Oracle ETL</button>
-            <button type="button" data-preset="ciguard" class="preset-btn px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">CI Lint Guard</button>
+          <div class="flex flex-wrap items-center gap-gutter-sm max-sm:flex-nowrap max-sm:overflow-x-auto no-scrollbar max-sm:-mx-gutter-lg max-sm:px-gutter-lg max-sm:w-[calc(100%+48px)]">
+            <button type="button" data-preset="jobreach" class="preset-btn shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm transition-colors duration-state-change">Scheduled Job Alerts</button>
+            <button type="button" data-preset="salesforce" class="preset-btn shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">Salesforce ↔ Oracle ETL</button>
+            <button type="button" data-preset="ciguard" class="preset-btn shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">CI Lint Guard</button>
           </div>
         </div>
 
@@ -341,7 +343,7 @@
       </section>
 
       <!-- LIVE CODE SANDBOX & INTERACTIVE DEMO -->
-      <section id="sandbox" class="p-gutter-xl rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-lg">
+      <section id="sandbox" class="p-gutter-lg sm:p-gutter-xl rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-lg">
         <div class="flex flex-wrap items-start justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
             <span class="font-mono text-label-sm text-dark-primary" data-design-text-token="label-sm">~/sandbox · live code &amp; interactive demo</span>
@@ -351,10 +353,10 @@
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Sandbox templates">
-            <button type="button" role="tab" aria-selected="true" data-tpl="jobreach" class="sandbox-tpl px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm transition-colors duration-state-change">Job-Reach Filter</button>
-            <button type="button" role="tab" aria-selected="false" data-tpl="jwt" class="sandbox-tpl px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">JWT Auth Inspector</button>
-            <button type="button" role="tab" aria-selected="false" data-tpl="utc" class="sandbox-tpl px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">UTC Date Fix (PR #756)</button>
+          <div class="flex flex-wrap items-center gap-gutter-sm max-sm:flex-nowrap max-sm:overflow-x-auto no-scrollbar max-sm:-mx-gutter-lg max-sm:px-gutter-lg max-sm:w-[calc(100%+48px)]" role="tablist" aria-label="Sandbox templates">
+            <button type="button" role="tab" aria-selected="true" data-tpl="jobreach" class="sandbox-tpl shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm transition-colors duration-state-change">Job-Reach Filter</button>
+            <button type="button" role="tab" aria-selected="false" data-tpl="jwt" class="sandbox-tpl shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">JWT Auth Inspector</button>
+            <button type="button" role="tab" aria-selected="false" data-tpl="utc" class="sandbox-tpl shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">UTC Date Fix (PR #756)</button>
           </div>
         </div>
 
@@ -378,7 +380,7 @@
             </div>
 
             <label for="sandbox-editor" class="sr-only">Editable JavaScript sandbox</label>
-            <textarea id="sandbox-editor" spellcheck="false" rows="12" class="w-full flex-1 p-gutter-md bg-dark-surface-container-lowest text-dark-on-surface font-mono text-mono-md border-0 focus:ring-0 resize-none"></textarea>
+            <textarea id="sandbox-editor" spellcheck="false" rows="12" class="w-full flex-1 p-gutter-md bg-dark-surface-container-lowest text-dark-on-surface font-mono text-mono-md max-sm:text-[12px] max-lg:whitespace-pre max-lg:overflow-x-auto border-0 focus:ring-0 resize-none"></textarea>
           </div>
 
           <!-- Right: Live Output & Interactive Demo Console (5 cols) -->
@@ -388,7 +390,7 @@
                 <span class="material-symbols-outlined text-dark-secondary text-body-md" aria-hidden="true">terminal</span>
                 <span>Interactive Output</span>
               </div>
-              <span id="sandbox-status" class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-highest text-dark-primary font-mono text-label-sm tabular-nums">
+              <span id="sandbox-status" class="whitespace-nowrap px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-highest text-dark-primary font-mono text-label-sm tabular-nums">
                 EXIT 0 · 2ms
               </span>
             </div>
@@ -413,12 +415,12 @@
           </div>
 
           <!-- Filter Chips -->
-          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter projects by domain">
-            <button type="button" data-filter="all" aria-pressed="true" class="proj-filter px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm transition-colors duration-state-change">All Systems</button>
-            <button type="button" data-filter="automation" aria-pressed="false" class="proj-filter px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">Automation</button>
-            <button type="button" data-filter="backend" aria-pressed="false" class="proj-filter px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">Backend APIs</button>
-            <button type="button" data-filter="frontend" aria-pressed="false" class="proj-filter px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">Front-end</button>
-            <button type="button" data-filter="enterprise" aria-pressed="false" class="proj-filter px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">Salesforce &amp; Data</button>
+          <div class="flex flex-wrap items-center gap-gutter-sm max-sm:flex-nowrap max-sm:overflow-x-auto no-scrollbar max-sm:-mx-gutter-md max-sm:px-gutter-md max-sm:w-[calc(100%+32px)]" role="group" aria-label="Filter projects by domain">
+            <button type="button" data-filter="all" aria-pressed="true" class="proj-filter shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm transition-colors duration-state-change">All Systems</button>
+            <button type="button" data-filter="automation" aria-pressed="false" class="proj-filter shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">Automation</button>
+            <button type="button" data-filter="backend" aria-pressed="false" class="proj-filter shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">Backend APIs</button>
+            <button type="button" data-filter="frontend" aria-pressed="false" class="proj-filter shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">Front-end</button>
+            <button type="button" data-filter="enterprise" aria-pressed="false" class="proj-filter shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change">Salesforce &amp; Data</button>
           </div>
         </div>
 
@@ -708,18 +710,25 @@
           <a href="https://github.com/Musharraf-nawaz" target="_blank" rel="noopener noreferrer" class="font-mono text-label-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">See it live on GitHub -&gt;</a>
         </div>
 
-        <!-- 3D city: one building per day, taller = more contributions -->
-        <div class="rounded-lg border border-dark-outline-variant bg-dark-surface-container-lowest overflow-x-auto">
-          <img src="assets/city-3d.svg" width="1200" height="720" loading="lazy" class="block w-full h-auto min-w-[720px]"
-               alt="3D city of the last 12 months of contributions: 421 contributions over 203 active days. Best day 4 Aug 2026 with 27 contributions. 221 commits, 16 pull requests, 11 public repos, best streak 10 days. Top languages: Jupyter Notebook 55%, Java 17.5%, TypeScript 11.2%, CSS 5.3%, JavaScript 3.9%.">
+        <!-- 3D city: one building per day, taller = more contributions.
+             Phones (<768px) get a portrait card, tablets (768-1023px) a medium card, PCs the original. -->
+        <div class="rounded-lg border border-dark-outline-variant bg-dark-surface-container-lowest overflow-x-auto max-md:w-full max-md:max-w-[480px] max-md:mx-auto">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/city-3d-compact.svg" width="420" height="912">
+            <source media="(max-width: 1023px)" srcset="assets/city-3d-medium.svg" width="860" height="690">
+            <img src="assets/city-3d.svg" width="1200" height="720" loading="lazy" class="block w-full h-auto lg:min-w-[720px]"
+                 alt="3D city of my last 12 months of GitHub contributions: one building per day, taller means more contributions, with commit, pull request, repository and streak totals and my top languages.">
+          </picture>
         </div>
 
         <!-- Fish tank: the fish swims only through empty days and eats the food in them -->
-        <div class="rounded-lg overflow-x-auto">
-          <img src="assets/fish.svg" width="860" height="212" loading="lazy" class="block w-full h-auto min-w-[640px]"
-               alt="Fish tank over the contribution grid: a coral fish swims through the 168 empty days eating fish food, while the 203 active days stay lit.">
+        <div class="rounded-lg overflow-x-auto max-md:w-full max-md:max-w-[480px] max-md:mx-auto">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/fish-compact.svg" width="420" height="347">
+            <img src="assets/fish.svg" width="860" height="212" loading="lazy" class="block w-full h-auto lg:min-w-[640px]"
+                 alt="Fish tank over my contribution grid: a coral fish swims through the empty days eating fish food, while the active days stay lit.">
+          </picture>
         </div>
-        <span class="sm:hidden font-mono text-label-sm text-dark-on-surface-variant">Swipe sideways on each panel to see all of it -&gt;</span>
       </section>
 
       <!-- SKILLS: tools card (assets/skills.svg) + the same skills as text -->
@@ -732,12 +741,16 @@
           <span class="font-mono text-label-sm text-dark-on-surface-variant">Production-tested across cloud, enterprise CRM &amp; CI</span>
         </div>
 
-        <div class="rounded-lg overflow-x-auto">
-          <img src="assets/skills.svg" width="1200" height="384" loading="lazy" class="block w-full h-auto min-w-[640px]"
-               alt="Tools I use: Java, Spring, Vue, TypeScript, JavaScript, Python, HTML, Go, CSS, MySQL, Docker, Flutter, Azure, AWS, GitHub Actions, Rust, Salesforce, CRM, Informatica, Oracle, Data Migration, Data Engineering, Automation, n8n.">
+        <div class="rounded-lg overflow-x-auto max-md:w-full max-md:max-w-[480px] max-md:mx-auto">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/skills-compact.svg" width="460" height="676">
+            <source media="(max-width: 1023px)" srcset="assets/skills-medium.svg" width="760" height="402">
+            <img src="assets/skills.svg" width="1200" height="384" loading="lazy" class="block w-full h-auto lg:min-w-[640px]"
+                 alt="Tools I use: Java, Spring, Vue, TypeScript, JavaScript, Python, HTML, Go, CSS, MySQL, Docker, Flutter, Azure, AWS, GitHub Actions, Rust, Salesforce, CRM, Informatica, Oracle, Data Migration, Data Engineering, Automation, n8n.">
+          </picture>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
           <div class="p-gutter-lg rounded-md bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-md">
             <div class="flex items-center gap-gutter-sm">
               <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">code_blocks</span>
@@ -794,7 +807,7 @@
       </section>
 
       <!-- CONTACT & COLLABORATION FORM -->
-      <section id="contact" class="p-gutter-xl rounded-lg bg-dark-surface-container border border-dark-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <section id="contact" class="p-gutter-lg sm:p-gutter-xl rounded-lg bg-dark-surface-container border border-dark-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <!-- Left: Collaboration Info & Direct Channels (5 cols) -->
         <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
           <div class="flex flex-col gap-gutter-sm">
@@ -806,10 +819,10 @@
           </div>
 
           <div class="flex flex-col gap-gutter-sm">
-            <div class="p-gutter-md rounded-md bg-dark-surface-container-low border border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
-              <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="p-gutter-md rounded-md bg-dark-surface-container-low border border-dark-outline-variant flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0 max-sm:w-full">
                 <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">mail</span>
-                <span class="font-mono text-label-sm text-dark-on-surface truncate">musharrafnawaz450@gmail.com</span>
+                <span class="font-mono text-label-sm text-dark-on-surface break-all sm:break-normal sm:truncate">musharrafnawaz450@gmail.com</span>
               </div>
               <button id="copy-email-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-primary border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change whitespace-nowrap">
                 Copy Email
@@ -830,7 +843,7 @@
         </div>
 
         <!-- Right: Interactive Collaboration Form (7 cols) -->
-        <div class="lg:col-span-7 p-gutter-lg rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant">
+        <div class="lg:col-span-7 p-gutter-md sm:p-gutter-lg rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant">
           <form id="collab-form" class="flex flex-col gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
               <span class="font-mono text-label-sm text-dark-on-surface-variant">Collaboration focus</span>
@@ -860,7 +873,7 @@
 
             <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
               <span class="font-mono text-label-sm text-dark-on-surface-variant">Direct dispatch · responds within 24h</span>
-              <button id="collab-submit-btn" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary disabled:opacity-60 disabled:cursor-wait">
+              <button id="collab-submit-btn" type="submit" class="max-sm:w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary disabled:opacity-60 disabled:cursor-wait">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
                 <span id="collab-submit-label" data-design-text-token="label-lg">Send Collaboration Brief</span>
               </button>
@@ -888,7 +901,7 @@
 
     <!-- Footer -->
     <footer class="border-t border-dark-outline-variant bg-dark-surface-container-low">
-      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md font-mono text-label-sm text-dark-on-surface-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md font-mono text-label-sm text-dark-on-surface-variant">
         <div>© <span id="footer-year">2026</span> Mohammad Musharraf Nawaz · @Musharraf-nawaz · Built to ship &amp; automate</div>
         <div class="flex flex-wrap items-center gap-gutter-md">
           <a href="mailto:musharrafnawaz450@gmail.com" class="hover:text-dark-primary transition-colors">Email</a>
@@ -1158,10 +1171,10 @@
             '  </div>',
             '  <div class="flex items-center justify-between pt-gutter-xs border-t border-dark-outline-variant font-mono text-label-sm">',
             '    <div class="flex items-center gap-1">',
-            '      <button type="button" data-move="left" data-idx="' + idx + '" class="wf-move px-2 py-0.5 rounded bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-primary disabled:opacity-30" ' + (idx === 0 ? 'disabled' : '') + ' aria-label="Move step left">&larr;</button>',
-            '      <button type="button" data-move="right" data-idx="' + idx + '" class="wf-move px-2 py-0.5 rounded bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-primary disabled:opacity-30" ' + (idx === workflowSteps.length - 1 ? 'disabled' : '') + ' aria-label="Move step right">&rarr;</button>',
+            '      <button type="button" data-move="left" data-idx="' + idx + '" class="wf-move px-3 py-1.5 lg:px-2 lg:py-0.5 rounded bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-primary disabled:opacity-30" ' + (idx === 0 ? 'disabled' : '') + ' aria-label="Move step earlier"><span class="sm:hidden">&uarr;</span><span class="hidden sm:inline">&larr;</span></button>',
+            '      <button type="button" data-move="right" data-idx="' + idx + '" class="wf-move px-3 py-1.5 lg:px-2 lg:py-0.5 rounded bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-primary disabled:opacity-30" ' + (idx === workflowSteps.length - 1 ? 'disabled' : '') + ' aria-label="Move step later"><span class="sm:hidden">&darr;</span><span class="hidden sm:inline">&rarr;</span></button>',
             '    </div>',
-            '    <button type="button" data-remove="' + idx + '" class="wf-remove px-2 py-0.5 rounded bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-error disabled:opacity-30" ' + (workflowSteps.length <= 1 ? 'disabled' : '') + ' aria-label="Remove step">&times;</button>',
+            '    <button type="button" data-remove="' + idx + '" class="wf-remove px-3 py-1.5 lg:px-2 lg:py-0.5 rounded bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-error disabled:opacity-30" ' + (workflowSteps.length <= 1 ? 'disabled' : '') + ' aria-label="Remove step">&times;</button>',
             '  </div>',
             '</div>'
           ].join('');
@@ -1294,9 +1307,9 @@
       document.querySelectorAll('.preset-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           document.querySelectorAll('.preset-btn').forEach(function (b) {
-            b.className = 'preset-btn px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change';
+            b.className = 'preset-btn shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change';
           });
-          btn.className = 'preset-btn px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm transition-colors duration-state-change';
+          btn.className = 'preset-btn shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm transition-colors duration-state-change';
           workflowSteps = presets[btn.getAttribute('data-preset')].slice();
           runPipelineSimulation();
         });
@@ -1320,10 +1333,10 @@
           var filter = chip.getAttribute('data-filter');
           document.querySelectorAll('.proj-filter').forEach(function (c) {
             c.setAttribute('aria-pressed', 'false');
-            c.className = 'proj-filter px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change';
+            c.className = 'proj-filter shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change';
           });
           chip.setAttribute('aria-pressed', 'true');
-          chip.className = 'proj-filter px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm transition-colors duration-state-change';
+          chip.className = 'proj-filter shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm transition-colors duration-state-change';
 
           document.querySelectorAll('.proj-card').forEach(function (card) {
             var cats = card.getAttribute('data-category') || '';
@@ -1438,7 +1451,7 @@
         var tone = ok ? 'text-dark-primary' : 'text-dark-error';
         outEl.className = 'flex-1 p-gutter-md font-mono text-mono-md ' + tone + ' whitespace-pre-wrap overflow-x-auto';
         outEl.textContent = text;
-        statusEl.className = 'px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-highest ' + tone + ' font-mono text-label-sm tabular-nums';
+        statusEl.className = 'whitespace-nowrap px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-highest ' + tone + ' font-mono text-label-sm tabular-nums';
         statusEl.textContent = status;
       }
       function stopSandboxWorker() {
@@ -1512,9 +1525,9 @@
         btn.addEventListener('click', function () {
           document.querySelectorAll('.sandbox-tpl').forEach(function (b) {
             b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
-            b.className = 'sandbox-tpl px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change';
+            b.className = 'sandbox-tpl shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant font-mono text-label-sm hover:border-dark-primary transition-colors duration-state-change';
           });
-          btn.className = 'sandbox-tpl px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm transition-colors duration-state-change';
+          btn.className = 'sandbox-tpl shrink-0 whitespace-nowrap px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-mono text-label-sm transition-colors duration-state-change';
           loadSandboxTemplate(btn.getAttribute('data-tpl'));
         });
       });

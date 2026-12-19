@@ -114,12 +114,34 @@ def appear(inner, begin, dy=14):
             f'<animateTransform attributeName="transform" type="translate" from="0 {dy}" to="0 0" begin="{begin:.2f}s" dur=".5s" fill="freeze"/>{inner}</g>')
 
 
-def render(d):
-    W, H = 1200, 720
+DESKTOP = dict(W=1200, H=720, s=1.0, ox=236, oy=238, stars=70, star_h=330, star_mul=(211, 97), shoot=(200, 300, 620),
+               hx=44, hy=(56, 108, 136), hsize=(15, 46, 17),
+               tiles=dict(x0=870, y0=92, tw=142, th=84, gap=12, cols=2, label=13, value=28, sub=10.5, vy=57, sy=74),
+               langs=dict(x=870, right=1166, title_y=472, cx=930, cy=560, R=56, lx=1002, ly0=498),
+               foot=(28,))
+# Phones and tablets: a portrait card that keeps every element readable when scaled to ~340-720px wide.
+COMPACT = dict(W=420, H=912, s=0.56, ox=64, oy=232, stars=40, star_h=200, star_mul=(137, 59), shoot=(60, 120, 260),
+               hx=24, hy=(44, 92, 118), hsize=(14, 42, 14),
+               tiles=dict(x0=24, y0=486, tw=118, th=80, gap=9, cols=3, label=13, value=26, sub=11, vy=55, sy=71),
+               langs=dict(x=24, right=396, title_y=694, cx=84, cy=782, R=50, lx=166, ly0=720),
+               foot=(42, 22))
+# Tablets: city on the left, stat tiles and languages stacked on the right.
+MEDIUM = dict(W=860, H=690, s=0.78, ox=93, oy=262, stars=55, star_h=260, star_mul=(173, 71), shoot=(120, 220, 480),
+              hx=32, hy=(52, 104, 132), hsize=(15, 44, 16),
+              tiles=dict(x0=590, y0=40, tw=114, th=78, gap=10, cols=2, label=13, value=26, sub=11, vy=55, sy=69),
+              langs=dict(x=590, right=828, title_y=322, cx=709, cy=392, R=44, lx=600, ly0=486),
+              foot=(24,))
+
+
+def render(d, compact=False, layout=None):
+    layout = layout or ("compact" if compact else "desktop")
+    L = {"desktop": DESKTOP, "medium": MEDIUM, "compact": COMPACT}[layout]
+    compact = layout != "desktop"  # medium + compact share the label/tile styling
+    W, H, s = L["W"], L["H"], L["s"]
     weeks = d["weeks"]
     n = len(weeks)
     wx, wy, dx, dy = 11.2, 6.5, -11.2, 6.5  # one week step, one weekday step (isometric)
-    ox, oy, HMAX = 236, 238, 118
+    ox, oy, HMAX = L["ox"], L["oy"], 118
     mx = max(c["contributionCount"] for w in weeks for c in w["contributionDays"]) or 1
     cells = [(c, day["weekday"], day["contributionCount"], day["date"]) for c, w in enumerate(weeks) for day in w["contributionDays"]]
     cells.sort(key=lambda e: (e[0] + e[1], e[0]))
@@ -131,16 +153,18 @@ def render(d):
          f'<rect width="{W}" height="{H}" rx="18" fill="url(#sky)"/>']
 
     # sky: twinkling stars and two shooting stars
-    for i in range(70):
-        sx, sy, r = (i * 211 + 37) % W, (i * 97 + 11) % 330, .7 + (i % 3) * .45
+    for i in range(L["stars"]):
+        mxs, mys = L["star_mul"]
+        sx, sy, r = (i * mxs + 37) % W, (i * mys + 11) % L["star_h"], .7 + (i % 3) * .45
         o.append(f'<circle cx="{sx}" cy="{sy}" r="{r}" fill="#fff" opacity=".4"><animate attributeName="opacity" values=".1;.9;.1" dur="{2.5 + i % 6 * .7:.1f}s" begin="{i % 7 * .4:.1f}s" repeatCount="indefinite"/></circle>')
+    sx0, sstep, sx1 = L["shoot"]
     for k, (y0, dur, beg) in enumerate([(70, 9, 2.5), (150, 13, 7)]):
         o.append(f'<g opacity="0"><rect x="0" y="0" width="120" height="2" rx="1" fill="url(#shoot)" transform="rotate(20)"/>'
-                 f'<animateTransform attributeName="transform" type="translate" values="{200 + k * 300} {y0 - 60};{620 + k * 300} {y0 + 90}" keyTimes="0;1" dur="1.1s" begin="{beg}s;shoot{k}.end+{dur}s" id="shoot{k}" fill="freeze"/>'
+                 f'<animateTransform attributeName="transform" type="translate" values="{sx0 + k * sstep} {y0 - 60};{sx1 + k * sstep} {y0 + 90}" keyTimes="0;1" dur="1.1s" begin="{beg}s;shoot{k}.end+{dur}s" id="shoot{k}" fill="freeze"/>'
                  f'<animate attributeName="opacity" values="0;1;0" dur="1.1s" begin="{beg}s;shoot{k}.end+{dur}s"/></g>')
 
     def P(c, r, h=0.0):
-        return (ox + c * wx + r * dx, oy + c * wy + r * dy - h)
+        return (ox + c * wx * s + r * dx * s, oy + c * wy * s + r * dy * s - h * s)
 
     def pts(ps):
         return " ".join(f"{round(a)},{round(b)}" for a, b in ps)
@@ -178,45 +202,55 @@ def render(d):
     if peak_xy and d["peak"]["contributionCount"]:
         (px, py), b = peak_xy
         day = dt.date.fromisoformat(d["peak"]["date"]).strftime("%d %b %Y").lstrip("0")
-        left = px > 600
-        lx = px - 190 if left else px + 30
-        ly = py - 62
+        if compact:  # label above the tower, kept inside the card
+            lx = min(max(px - 80, 16), W - 176)
+            ly = max(py - 92, L["hy"][2] + 14)
+            ex, ey = lx + 80, ly + 48
+        else:
+            left = px > 600
+            lx = px - 190 if left else px + 30
+            ly = py - 62
+            ex, ey = lx + (160 if left else 0), ly + 24
         inner = (f'<circle cx="{px:.1f}" cy="{py:.1f}" r="26" fill="url(#halo)"><animate attributeName="r" values="18;34;18" dur="2s" repeatCount="indefinite"/></circle>'
                  f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4" fill="{ACCENT}"/>'
-                 f'<path d="M{px:.1f} {py:.1f} L{lx + (160 if left else 0):.1f} {ly + 24:.1f}" stroke="{ACCENT}" stroke-width="1.5" stroke-dasharray="3 3"/>'
+                 f'<path d="M{px:.1f} {py:.1f} L{ex:.1f} {ey:.1f}" stroke="{ACCENT}" stroke-width="1.5" stroke-dasharray="3 3"/>'
                  f'<rect x="{lx:.1f}" y="{ly:.1f}" width="160" height="48" rx="10" fill="#070f12" stroke="{ACCENT}" stroke-opacity=".6"/>'
                  f'<text x="{lx + 12:.1f}" y="{ly + 20:.1f}" {MONO} font-size="12" fill="{ACCENT}">best day · {day}</text>'
                  f'<text x="{lx + 12:.1f}" y="{ly + 39:.1f}" {FONT} font-size="15" font-weight="700" fill="#fff">{d["peak"]["contributionCount"]} contributions</text>')
         o.append(appear(inner, b + 1.4, 8))
 
     # headline
-    o.append(f'<text x="44" y="56" {MONO} font-size="15" fill="{ACCENT}">~/year-in-code</text>')
-    o.append(countup(44, 108, d["total"], .4, 46, "#ffffff"))
-    o.append(appear(f'<text x="44" y="136" {FONT} font-size="17" fill="#bbcac6">contributions in the last 12 months · {d["active"]} active days</text>', 1.2, 6))
+    hx, (y1, y2, y3), (f1, f2, f3) = L["hx"], L["hy"], L["hsize"]
+    o.append(f'<text x="{hx}" y="{y1}" {MONO} font-size="{f1}" fill="{ACCENT}">~/year-in-code</text>')
+    o.append(countup(hx, y2, d["total"], .4, f2, "#ffffff"))
+    o.append(appear(f'<text x="{hx}" y="{y3}" {FONT} font-size="{f3}" fill="#bbcac6">contributions in the last 12 months · {d["active"]} active days</text>', 1.2, 6))
 
     # stat tiles
+    T = L["tiles"]
     tiles = [("commits", d["commits"], "12 months"), ("pull requests", d["prs"], "12 months"),
              ("stars earned", d["stars"], "all repos"), ("forks", d["forks"], "all repos"),
              ("public repos", d["repos"], "owned"), ("best streak", d["streak"], "days in a row")]
-    x0, y0, tw, th, gap = 870, 92, 142, 84, 12
+    x0, y0, tw, th, gap, cols = T["x0"], T["y0"], T["tw"], T["th"], T["gap"], T["cols"]
     for i, (label, val, sub) in enumerate(tiles):
-        x, y = x0 + (i % 2) * (tw + gap), y0 + (i // 2) * (th + gap)
+        x, y = x0 + (i % cols) * (tw + gap), y0 + (i // cols) * (th + gap)
         b = 1.0 + i * .15
+        pad = 14 if not compact else 12
         inner = (f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="14" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".12"/>'
-                 f'<text x="{x + 14}" y="{y + 24}" {FONT} font-size="13" fill="#bbcac6">{label}</text>'
-                 f'<text x="{x + 14}" y="{y + 74}" {MONO} font-size="10.5" fill="#859490">{sub}</text>')
+                 f'<text x="{x + pad}" y="{y + 24}" {FONT} font-size="{T["label"]}" fill="#bbcac6">{label}</text>'
+                 f'<text x="{x + pad}" y="{y + T["sy"]}" {MONO} font-size="{T["sub"]}" fill="#859490">{sub}</text>')
         o.append(appear(inner, b))
-        o.append(countup(x + 14, y + 57, val, b + .3, 28, ACCENT if i < 2 else "#ffffff"))
+        o.append(countup(x + pad, y + T["vy"], val, b + .3, T["value"], ACCENT if i < 2 else "#ffffff"))
 
     # languages: donut that draws itself, then turns slowly
+    G = L["langs"]
     total = sum(v[0] for _, v in d["langs"]) or 1
     top = d["langs"][:5]
     rest = total - sum(v[0] for _, v in top)
     parts = [(nm, v[0], v[1]) for nm, v in top] + ([("Other", rest, "#859490")] if rest > 0 else [])
-    cx, cy, R = 930, 560, 56
+    cx, cy, R = G["cx"], G["cy"], G["R"]
     circ = 2 * math.pi * R
-    o.append(appear(f'<text x="{x0}" y="{cy - 88}" {FONT} font-size="15" font-weight="700" fill="#ffffff">Top languages</text>'
-                    f'<text x="{x0 + 296}" y="{cy - 88}" {MONO} font-size="10.5" fill="#859490" text-anchor="end">by code size</text>', 2.0, 6))
+    o.append(appear(f'<text x="{G["x"]}" y="{G["title_y"]}" {FONT} font-size="15" font-weight="700" fill="#ffffff">Top languages</text>'
+                    f'<text x="{G["right"]}" y="{G["title_y"]}" {MONO} font-size="10.5" fill="#859490" text-anchor="end">by code size</text>', 2.0, 6))
     seg, acc = [], 0.0
     for i, (nm, size, color) in enumerate(parts):
         ln = size / total * circ
@@ -224,16 +258,21 @@ def render(d):
         seg.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{color}" stroke-width="18" stroke-dasharray="0 {circ:.1f}" stroke-dashoffset="{-acc:.1f}">'
                    f'<animate attributeName="stroke-dasharray" from="0 {circ:.1f}" to="{max(ln - 2, .5):.1f} {circ:.1f}" begin="{b:.2f}s" dur=".6s" fill="freeze"/></circle>')
         acc += ln
-        ly = cy - 62 + i * 24
-        o.append(appear(f'<circle cx="{x0 + 132}" cy="{ly - 4}" r="5" fill="{color}"/>'
-                        f'<text x="{x0 + 144}" y="{ly}" {FONT} font-size="13.5" fill="#dbe4e8">{nm}</text>'
-                        f'<text x="{x0 + 296}" y="{ly}" {MONO} font-size="12.5" fill="#bbcac6" text-anchor="end">{size / total * 100:.1f}%</text>', b, 4))
+        ly = G["ly0"] + i * 24
+        o.append(appear(f'<circle cx="{G["lx"]}" cy="{ly - 4}" r="5" fill="{color}"/>'
+                        f'<text x="{G["lx"] + 12}" y="{ly}" {FONT} font-size="13.5" fill="#dbe4e8">{nm}</text>'
+                        f'<text x="{G["right"]}" y="{ly}" {MONO} font-size="12.5" fill="#bbcac6" text-anchor="end">{size / total * 100:.1f}%</text>', b, 4))
     o.append(f'<g transform="rotate(-90 {cx} {cy})"><g>{"".join(seg)}'
              f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="40s" begin="3.5s" repeatCount="indefinite"/></g></g>')
     o.append(f'<text x="{cx}" y="{cy + 6}" {FONT} font-size="17" font-weight="800" fill="#fff" text-anchor="middle">{len(d["langs"])}</text>'
              f'<text x="{cx}" y="{cy + 22}" {FONT} font-size="10" fill="#bbcac6" text-anchor="middle">languages</text>')
 
-    o.append(f'<text x="44" y="{H - 28}" {MONO} font-size="11" fill="#859490">one building per day · taller = more contributions · updated {dt.date.today():%d %b %Y}</text>')
+    today = f"{dt.date.today():%d %b %Y}"
+    if layout == "compact":
+        o.append(f'<text x="{hx}" y="{H - L["foot"][0]}" {MONO} font-size="11" fill="#859490">one building per day · taller = more contributions</text>'
+                 f'<text x="{hx}" y="{H - L["foot"][1]}" {MONO} font-size="11" fill="#859490">updated {today}</text>')
+    else:
+        o.append(f'<text x="{hx}" y="{H - L["foot"][0]}" {MONO} font-size="11" fill="#859490">one building per day · taller = more contributions · updated {today}</text>')
     o.append("</svg>")
     return "".join(o)
 
@@ -245,10 +284,16 @@ if __name__ == "__main__":
         ACCENT = args[i + 1]
         del args[i:i + 2]
     login, out = args[0], args[1]
+    compact_out = args[2] if len(args) > 2 else None  # optional: portrait card for phones
+    medium_out = args[3] if len(args) > 3 else None   # optional: card for tablets
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         raise SystemExit("Set GITHUB_TOKEN")
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    with open(out, "w") as f:
-        f.write(render(fetch(login, token)))
-    print(f"wrote {out}")
+    data = fetch(login, token)
+    for path, layout in ((out, "desktop"), (compact_out, "compact"), (medium_out, "medium")):
+        if not path:
+            continue
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(render(data, layout=layout))
+        print(f"wrote {path}")

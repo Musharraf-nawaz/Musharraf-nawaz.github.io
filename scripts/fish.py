@@ -122,14 +122,40 @@ def fish_shape():
     )
 
 
-def render(weeks, total):
+BAND = 27  # compact layout: weeks per row band (53 weeks -> two stacked bands of ~6 months)
+COMPACT = dict(P=14, S=11, GX=22, GY=74, W=420)
+
+
+def render(weeks, total, compact=False):
+    """Desktop: one 53-week strip. compact=True: a 420px-wide card for phones and tablets with the
+    year wrapped into two stacked bands; the fish swims through both."""
+    global P, S, GX, GY
+    if not compact:
+        return _render(weeks, total, False)
+    saved = (P, S, GX, GY)
+    P, S, GX, GY = COMPACT["P"], COMPACT["S"], COMPACT["GX"], COMPACT["GY"]
+    try:
+        return _render(weeks, total, True)
+    finally:
+        P, S, GX, GY = saved
+
+
+def _render(weeks, total, compact):
     n = len(weeks)
-    W = GX * 2 + n * P - (P - S)
-    H = GY + 7 * P - (P - S) + 48
-    days = {}
+    if compact:
+        W = COMPACT["W"]
+        H = GY + 15 * P - (P - S) + 66
+    else:
+        W = GX * 2 + n * P - (P - S)
+        H = GY + 7 * P - (P - S) + 48
+    days, week_of = {}, {}
     for c, wk in enumerate(weeks):
         for d in wk["contributionDays"]:
-            days[(c, d["weekday"])] = d["contributionCount"]
+            key = (c, d["weekday"])
+            if compact and c >= BAND:  # second band sits one blank row below the first
+                key = (c - BAND, d["weekday"] + 8)
+            days[key] = d["contributionCount"]
+            week_of[key] = c
     empty = {k for k, v in days.items() if v == 0}
     active = len(days) - len(empty)
 
@@ -150,7 +176,7 @@ def render(weeks, total):
          '<linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb2b9"/><stop offset="1" stop-color="#f43f5e"/></linearGradient>'
          f'<clipPath id="panel"><rect width="{W}" height="{H}" rx="18"/></clipPath></defs>',
          f'<g clip-path="url(#panel)"><rect width="{W}" height="{H}" fill="url(#tank)"/>']
-    for i, x in enumerate((120, 420, 700)):  # light rays, swaying
+    for i, x in enumerate((40, 190, 320) if compact else (120, 420, 700)):  # light rays, swaying
         o.append(f'<polygon points="{x},0 {x + 70},0 {x + 150},{H} {x + 20},{H}" fill="url(#ray)">'
                  f'<animateTransform attributeName="transform" type="translate" values="0 0;{18 - i * 9} 0;0 0" dur="{9 + i * 2}s" repeatCount="indefinite"/></polygon>')
     for i in range(9):  # bubbles rising from the floor
@@ -166,7 +192,7 @@ def render(weeks, total):
             o.append(f'<rect x="{x}" y="{y}" width="{S}" height="{S}" rx="2.5" fill="#ffffff" fill-opacity=".05"/>')
     for (c, r), k in eaten.items():  # food dots in the empty days
         cx, cy = center(c, r)
-        g = min(back + c / n * .06, .985)
+        g = min(back + week_of[(c, r)] / n * .06, .985)
         o.append(f'<circle cx="{cx}" cy="{cy}" r="1.8" fill="{FOOD}">'
                  f'<animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;{k:.4f};{k + .002:.4f};{g:.4f};{min(g + .01, .995):.4f};1" dur="{T:.2f}s" repeatCount="indefinite"/></circle>')
 
@@ -176,10 +202,17 @@ def render(weeks, total):
                  f'<animateMotion {motion}/></circle>')
     o.append(f'<g><g transform="scale({SCALE})">{fish_shape()}</g><animateMotion {motion}/></g>')
 
-    o.append(f'<text x="{GX}" y="36" {MONO} font-size="14" font-weight="600" fill="{ACCENT}">~/fish-tank</text>')
-    o.append(f'<text x="{W - GX}" y="36" {MONO} font-size="12" fill="#bbcac6" text-anchor="end">the fish only eats empty days. the commits stay.</text>')
-    o.append(f'<text x="{GX}" y="{H - 18}" {MONO} font-size="12" fill="#bbcac6">{active} active days · {total:,} contributions · {len(empty)} empty days of fish food</text>')
-    o.append(f'<text x="{W - GX}" y="{H - 18}" {MONO} font-size="12" fill="#859490" text-anchor="end">refilled daily</text>')
+    if compact:
+        o.append(f'<text x="{GX}" y="34" {MONO} font-size="14" font-weight="600" fill="{ACCENT}">~/fish-tank</text>')
+        o.append(f'<text x="{GX}" y="56" {MONO} font-size="12" fill="#bbcac6">the fish only eats empty days. the commits stay.</text>')
+        o.append(f'<text x="{GX}" y="{H - 40}" {MONO} font-size="12" fill="#bbcac6">{active} active days · {total:,} contributions</text>')
+        o.append(f'<text x="{GX}" y="{H - 18}" {MONO} font-size="12" fill="#bbcac6">{len(empty)} empty days of fish food</text>')
+        o.append(f'<text x="{W - GX}" y="{H - 18}" {MONO} font-size="12" fill="#859490" text-anchor="end">refilled daily</text>')
+    else:
+        o.append(f'<text x="{GX}" y="36" {MONO} font-size="14" font-weight="600" fill="{ACCENT}">~/fish-tank</text>')
+        o.append(f'<text x="{W - GX}" y="36" {MONO} font-size="12" fill="#bbcac6" text-anchor="end">the fish only eats empty days. the commits stay.</text>')
+        o.append(f'<text x="{GX}" y="{H - 18}" {MONO} font-size="12" fill="#bbcac6">{active} active days · {total:,} contributions · {len(empty)} empty days of fish food</text>')
+        o.append(f'<text x="{W - GX}" y="{H - 18}" {MONO} font-size="12" fill="#859490" text-anchor="end">refilled daily</text>')
     o.append(f'</g><rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="18" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.5"/></svg>')
     return "".join(o)
 
@@ -192,11 +225,15 @@ if __name__ == "__main__":
         CELLS[:] = palette(ACCENT)
         del args[i:i + 2]
     login, out = args[0], args[1]
+    compact_out = args[2] if len(args) > 2 else None  # optional: compact card for phones/tablets
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         raise SystemExit("Set GITHUB_TOKEN")
     data = fetch(login, token)
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    with open(out, "w") as f:
-        f.write(render(data["weeks"], data["total"]))
-    print(f"wrote {out}")
+    for path, compact in ((out, False), (compact_out, True)):
+        if not path:
+            continue
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(render(data["weeks"], data["total"], compact=compact))
+        print(f"wrote {path}")
