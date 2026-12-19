@@ -1,0 +1,13 @@
+{
+  "name": "musharraf-nawaz-portfolio",
+  "private": true,
+  "description": "Static portfolio site. Only needed to rebuild assets/tailwind.css after changing classes.",
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.js -i src/tailwind.css -o assets/tailwind.css --minify",
+    "watch": "tailwindcss -c tailwind.config.js -i src/tailwind.css -o assets/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "0.5.9",
+    "tailwindcss": "3.4.17"
+  }
+}

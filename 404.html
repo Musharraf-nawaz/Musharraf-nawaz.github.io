@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 · Page not found — Mohammad Musharraf Nawaz</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0D1518">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/tailwind.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased min-h-screen flex items-center justify-center p-gutter-lg">
+  <main class="w-full max-w-xl rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden">
+    <div class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-md bg-dark-surface-container-low border-b border-dark-outline-variant">
+      <span class="w-3 h-3 rounded-full bg-accent"></span>
+      <span class="w-3 h-3 rounded-full bg-warning"></span>
+      <span class="w-3 h-3 rounded-full bg-success"></span>
+      <span class="font-mono text-label-sm text-dark-on-surface-variant ml-2">musharraf@prod: ~/portfolio</span>
+    </div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-sm font-mono text-mono-md">
+      <div class="text-dark-primary">~ $ cd <span id="missing-path">/this-page</span></div>
+      <div class="text-dark-error">cd: no such file or directory (404)</div>
+      <h1 class="font-headline text-headline-lg text-dark-on-surface mt-gutter-md">This page doesn&#39;t exist.</h1>
+      <p class="font-body text-body-md text-dark-on-surface-variant">The link may be old or mistyped. Everything lives on the home page.</p>
+      <div class="flex flex-wrap items-center gap-gutter-sm mt-gutter-md">
+        <a href="/" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container transition-colors">~ $ cd home</a>
+        <a href="/#contact" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-lg hover:border-dark-primary hover:text-dark-primary transition-colors">Contact me</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.getElementById('missing-path').textContent = window.location.pathname;
+  </script>
+</body>
+</html>
